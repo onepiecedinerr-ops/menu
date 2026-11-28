@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Piece Diner – Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef4ff;--card:#fff;--text:#0f2347;--muted:#5a6b8c;--line:#d5e1f7;--orange:#e8650a;--blue:#1b4fb0;--navy:#0b1d3f;--sea:#1b4fb0}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth;color-scheme:light dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081630;--card:#102448;--text:#f2f5fb;--muted:#9fb0cf;--line:#223a66;--orange:#ff8a3d;--blue:#7fb0ff}}
+:root[data-theme="dark"]{--bg:#081630;--card:#102448;--text:#f2f5fb;--muted:#9fb0cf;--line:#223a66;--orange:#ff8a3d;--blue:#7fb0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "DM Sans",system-ui,-apple-system,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.hero{background:linear-gradient(180deg,#1f7bea,#0b3a8a);color:#fff;text-align:center;padding:44px 20px 100px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(circle at 85% 10%,rgba(232,101,10,.55),transparent 45%),
+ radial-gradient(circle at 10% 90%,rgba(43,110,230,.5),transparent 50%)}
+.hero>*{position:relative}
+.logo{font-size:44px;line-height:1}
+h1{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:clamp(2.1rem,9vw,3.4rem);line-height:1.02;margin:10px 0 8px;color:#fff;text-shadow:3px 3px 0 var(--orange)}
+.hero p{margin:0 auto;max-width:30ch;color:#cfdcf5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:.85rem}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:70px;display:block}
+.wave .w1{fill:rgba(255,255,255,.22)}
+.wave .w2{fill:rgba(255,255,255,.42)}
+.wave .w3{fill:var(--bg)}
+.wave g{animation:sway 6s ease-in-out infinite alternate}
+.wave .g2{animation-duration:8s;animation-direction:alternate-reverse}
+@keyframes sway{to{transform:translateX(-40px)}}
+@media (prefers-reduced-motion:reduce){.wave g{animation:none}}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.search{padding:10px 14px 4px;max-width:720px;margin:0 auto}
+.search input{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 10px;max-width:720px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;border:1.5px solid var(--line);background:var(--card);color:var(--text);padding:7px 15px;border-radius:999px;font-weight:500}
+nav button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+
+main{max-width:720px;margin:0 auto;padding:6px 14px 150px}
+h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:1.5rem;margin:30px 0 4px;color:var(--text);display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--orange),var(--blue))}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 4px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.item h3{margin:0;font-size:1.08rem}
+.item p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
+.badge{display:inline-block;background:var(--orange);color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.right{text-align:right}
+.price{font-family:"Bowlby One",Impact,sans-serif;color:var(--blue);font-size:1.25rem}
+.qty{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px}
+.add{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:8px 16px;font-weight:700}
+.step{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--orange);background:transparent;color:var(--orange);font-size:1.2rem;font-weight:700;line-height:1}
+.n{min-width:18px;text-align:center;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.foot{text-align:center;color:var(--muted);font-size:.88rem;padding:10px 20px 0}
+
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--navy);color:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s}
+.cart.show{transform:none}
+@media (prefers-reduced-motion:reduce){.cart{transition:none}}
+.cart-in{max-width:720px;margin:0 auto;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.sum{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;color:#fff;padding:4px 0 10px}
+.sum b{font-size:1.05rem}
+.lines{max-height:34vh;overflow:auto;margin:0 0 10px;padding:0;list-style:none;display:none}
+.cart.open .lines{display:block}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.send{display:block;width:100%;text-align:center;background:#25a244;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:1rem}
+.cart .hint{font-size:.78rem;color:#b9c8e6;text-align:center;margin:8px 0 0}
+.rm{background:none;border:0;color:#ffb3a8;font-size:1rem;padding:2px 6px}
+.lines small{color:#b9c8e6}
+.sheet{position:fixed;inset:0;z-index:35;background:rgba(8,22,48,.6);display:flex;align-items:flex-end}
+.sheet[hidden]{display:none}
+.sheet-in{background:var(--bg);color:var(--text);width:100%;max-width:720px;margin:0 auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto}
+.shh{display:flex;justify-content:space-between;align-items:center}
+.shh h3{margin:0;font-size:1.2rem}
+.shh .rm{color:var(--muted);font-size:1.2rem}
+.grp{margin:14px 0}
+.grp h4{margin:0 0 4px}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;margin-top:8px}
+.opt label{flex:1}
+.opt input{accent-color:var(--orange);width:22px;height:22px}
+.shf{display:flex;gap:12px;align-items:center;margin-top:16px}
+.qs{display:flex;align-items:center;gap:10px}
+.shf .send{flex:1}
+#shErr{color:#d33;margin:8px 0 0;min-height:1em}
+#note,#shN{display:block;width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;resize:none}
+#note{margin-bottom:10px;color:#0f2347;background:#fff}
+
+.linkbtn{background:none;border:0;color:var(--blue);font-weight:700;text-decoration:underline;padding:6px}
+.qrov{position:fixed;inset:0;z-index:40;background:rgba(8,22,48,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;padding:20px;text-align:center}
+.qrov[hidden]{display:none}
+.qrbox{background:#fff;padding:14px;border-radius:16px;min-width:268px;min-height:268px;display:flex;align-items:center;justify-content:center;color:#0b1d3f}
+.qrclose{background:var(--orange);color:#fff;border:0;border-radius:12px;padding:12px 28px;font-weight:700}
+.pal{position:fixed;bottom:calc(var(--lift,14px) + env(safe-area-inset-bottom,0px));z-index:15;pointer-events:none;width:84px}
+#hero-char{left:6px}
+#chest{left:50%;width:54px;margin-left:-27px}
+.brand{display:block;margin:0 auto 12px;width:min(88%,430px);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+#chest .lid{transform-origin:10px 36px}
+#chest.hit .lid{animation:lid .5s}
+#chest.hit svg{animation:bump .5s}
+@keyframes lid{0%,100%{transform:rotate(0)}40%{transform:rotate(-40deg)}}
+@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}}
+#badge{position:absolute;top:-8px;right:-4px;min-width:24px;height:24px;border-radius:12px;background:var(--orange);color:#fff;font-weight:700;font-size:.85rem;display:none;align-items:center;justify-content:center;padding:0 6px;border:2px solid var(--bg)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
+@media (prefers-reduced-motion:reduce){#chest.hit .lid,#chest.hit svg{animation:none}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header class="hero">
+  <img class="brand" alt="One Piece and more" src="logo.png">
+  <p>Burgers and sandwiches made fresh in Saida.</p>
+  
+  <svg class="wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><g><path class="w1" d="M-60 26 q30 -22 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V70 H-60Z"/></g><g class="g2"><path class="w2" d="M-60 38 q30 22 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V70 H-60Z"/></g><g><path class="w3" d="M-60 54 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V70 H-60Z"/></g></svg>
+</header>
+
+<div class="bar">
+  <div class="search"><input id="q" type="search" placeholder="Search the menu" aria-label="Search the menu"></div>
+  <nav id="nav" aria-label="Menu categories"></nav>
+</div>
+<main id="menu"></main>
+<p class="foot">Besten El Kbir, Saida, Lebanon</p>
+<p class="foot">Prices in USD. Tell us about allergies when you order.</p>
+<p class="foot"><button class="linkbtn" id="qrbtn">Show menu QR code</button></p>
+<div class="qrov" id="ordov" hidden><h2 style="margin:0;font-size:1.3rem;color:#fff;display:block">Send your order on WhatsApp</h2><textarea id="ordt" rows="9" readonly style="width:100%;max-width:420px;border-radius:12px;padding:12px;font:inherit"></textarea><a id="ordlink" class="qrclose" target="_blank" rel="noopener" style="text-decoration:none">Open WhatsApp</a><button class="linkbtn" id="ordcopy" style="color:#fff">Copy order text</button><button class="linkbtn" id="ordclose" style="color:#fff">Close</button></div>
+<div class="qrov" id="qrov" hidden><h2 style="margin:0;font-size:1.3rem;color:#fff;display:block">Scan to open our menu</h2><div class="qrbox" id="qrbox"></div><button class="qrclose" id="qrclose">Close</button></div>
+
+<div class="pal" id="hero-char" aria-hidden="true">
+  <svg viewBox="0 0 100 120">
+    <rect x="33" y="100" width="15" height="16" rx="4" fill="#f6c9a0" stroke="#0b1d3f" stroke-width="2.5"/><rect x="52" y="100" width="15" height="16" rx="4" fill="#f6c9a0" stroke="#0b1d3f" stroke-width="2.5"/>
+    <rect x="26" y="64" width="48" height="42" rx="14" fill="#1b4fb0" stroke="#0b1d3f" stroke-width="2.5"/><rect x="26" y="88" width="48" height="9" fill="#e8650a" stroke="#0b1d3f" stroke-width="2.5"/>
+    <rect x="15" y="68" width="12" height="27" rx="6" fill="#f6c9a0" stroke="#0b1d3f" stroke-width="2.5"/><circle cx="74" cy="76" r="7" fill="#f6c9a0" stroke="#0b1d3f" stroke-width="2.5"/>
+    <circle cx="50" cy="42" r="27" fill="#f6c9a0" stroke="#0b1d3f" stroke-width="2.5"/>
+    <path d="M22 36 L12 42 L24 47Z M78 36 L88 42 L76 47Z" fill="#0b1d3f"/><path d="M24 30 Q26 4 50 4 Q74 4 76 30Z" fill="#12306b" stroke="#0b1d3f" stroke-width="2.5"/><rect x="20" y="26" width="60" height="9" rx="4" fill="#e8650a" stroke="#0b1d3f" stroke-width="2.5"/>
+    <ellipse cx="38" cy="47" rx="6" ry="8" fill="#fff" stroke="#0b1d3f" stroke-width="2.5"/><ellipse cx="62" cy="47" rx="6" ry="8" fill="#fff" stroke="#0b1d3f" stroke-width="2.5"/><circle cx="39" cy="49" r="3.5" fill="#0b1d3f"/><circle cx="63" cy="49" r="3.5" fill="#0b1d3f"/><circle cx="40" cy="47" r="1.3" fill="#fff"/><circle cx="64" cy="47" r="1.3" fill="#fff"/><path d="M27 56 L36 65 M27 63 L35 55" stroke="#b5533a" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+    <path d="M33 60 Q50 80 67 60Z" fill="#7a1f2b" stroke="#0b1d3f" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 61 Q50 68 62 61Z" fill="#fff"/>
+  </svg>
+</div>
+<div class="pal" id="chest" aria-hidden="true">
+  <svg viewBox="0 0 100 80">
+    <rect x="10" y="36" width="80" height="38" rx="6" fill="#8a4b1f"/><rect x="10" y="50" width="80" height="6" fill="#f2b632"/>
+    <g class="lid"><path d="M10 36 Q10 6 50 6 Q90 6 90 36Z" fill="#a8602a"/><rect x="10" y="30" width="80" height="6" fill="#f2b632"/></g>
+    <rect x="43" y="44" width="14" height="16" rx="3" fill="#f2b632" stroke="#8a4b1f" stroke-width="2"/>
+  </svg>
+  <span id="badge">0</span>
+</div>
+<svg id="fx" aria-hidden="true"><line id="arm" stroke="#f2b88a" stroke-width="12" stroke-linecap="round"/><circle id="fist" r="11" fill="#f6c9a0" stroke="#d99b6c" stroke-width="2"/><text id="tok" font-size="28" text-anchor="middle"></text></svg>
+<div class="sheet" id="sheet" hidden><div class="sheet-in"><div class="shh"><h3 id="shT"></h3><button class="rm" id="shX" aria-label="Close">✕</button></div><div id="shB"></div><p id="shErr"></p><div class="shf"><div class="qs"><button class="step" id="shM" aria-label="Less">−</button><b id="shQ">1</b><button class="step" id="shP" aria-label="More">+</button></div><button class="send" id="shAdd">Add to cart</button></div></div></div>
+<div class="cart" id="cart">
+  <div class="cart-in">
+    <button class="sum" id="sum"><span><b id="cnt">0 items</b> · tap to review</span><b id="tot">$0</b></button>
+    <ul class="lines" id="lines"></ul>
+    <textarea id="note" rows="2" placeholder="Special instructions for the whole order (optional)" aria-label="Special instructions"></textarea>
+    <button class="send" id="send">Send order on WhatsApp</button>
+    <p class="hint">Your order opens in WhatsApp. Add your address there.</p>
+  </div>
+</div>
+
+<script>
+/* EDIT HERE: your WhatsApp number (country code, no + or spaces) and your menu.
+   Set badge to "New", "Best seller" or "" for each item.
+   Options per item: choose:[{l:"Title", req:1, o:["A","B"]}] = pick one, rem:["Onion"] = remove ingredients,
+   ext:[{n:"Extra cheese", p:1}] = paid extras. */
+const WHATSAPP = "96178816465";
+const COMBO = {n:"Make it Combo: fries 220g + soft drink", p:3, grp:"combo"};
+const COMBO2 = {n:"Make it Combo: curly fries + soft drink", p:6, grp:"combo"};
+const DRINKS = ["Pepsi","Pepsi Diet","7up","7up Diet","Miranda"];
+const ADDONS = [{n:"Add beef",p:3.5},{n:"Add chicken",p:3},{n:"Add bacon",p:1.5},{n:"Add cheddar",p:1},{n:"Add classic sauce",p:1},{n:"Add honey mustard sauce",p:1},{n:"Add ranch sauce",p:1},{n:"Add dynamite sauce",p:1},{n:"Add garlic mayo sauce",p:1},{n:"Add BBQ sauce",p:1},{n:"Add avocado sauce",p:1}];
+const CD = {l:"Choose your combo drink", cd:1, o:DRINKS};
+const OPT = {ext:[COMBO,COMBO2,...ADDONS], choose:[CD]};
+const SPICY = "Spicy 🌶";
+const MENU = [
+  {t:"Beef Burgers", e:"🍔", s:"Combo: fries 220g and a soft drink +$3, or curly fries and a soft drink +$6.", items:[
+    {n:"Classic Burger", p:7, d:"Beef patty, classic sauce, pickles, onion, iceberg, tomato, cheddar cheese slices.", rem:["Classic sauce","Pickles","Onion","Iceberg","Tomato","Cheddar"], ...OPT},
+    {n:"Truffle Burger", p:8.5, d:"Beef patty, gravy truffle sauce, pickles, iceberg, mayo sauce, caramelized onions.", rem:["Truffle sauce","Pickles","Iceberg","Mayo","Caramelized onions"], ...OPT},
+    {n:"Swiss Mushroom", p:8, d:"Beef patty, gravy mushroom sauce, emmental cheese and mayo sauce.", rem:["Mushroom sauce","Emmental","Mayo"], ...OPT},
+    {n:"Smashed Burger", p:5, d:"Smashed beef, caramelized onions, cheddar cheese, classic sauce, pickles, iceberg.", rem:["Caramelized onions","Cheddar","Classic sauce","Pickles","Iceberg"], ext:[{n:"Make it Double Smashed",p:3},{n:"Make it Triple Smashed",p:5},COMBO,COMBO2,...ADDONS], choose:[CD]},
+    {n:"M.B", p:8.5, d:"Beef patty, beef bacon, mozzarella patty, BBQ sauce, mayo, pickles, iceberg.", rem:["Beef bacon","Mozzarella patty","BBQ sauce","Mayo","Pickles","Iceberg"], ...OPT},
+    {n:"Cheddar Drama", p:8.5, d:"Beef patty, cheddar patty, cheddar sauce, iceberg, pickles, jalapeno, classic sauce.", rem:["Cheddar sauce","Iceberg","Pickles","Jalapeno","Classic sauce"], ...OPT}
+  ]},
+  {t:"Signature Burgers", e:"🔥", s:"Combo: fries 220g and a soft drink +$3, or curly fries and a soft drink +$6.", items:[
+    {n:"Dorry Burger", p:11, d:"Double beef patty 300mg, cheddar slice, mozzarella, dill pickles, onion, bell pepper, fresh mushroom, lettuce, special sauce.", rem:["Cheddar","Mozzarella","Pickles","Onion","Bell pepper","Mushroom","Lettuce","Special sauce"], ...OPT},
+    {n:"Broggy Burger", p:11, d:"Double beef patty 300mg, walnut, cheddar and emmental slice, beef bacon, special sauce.", rem:["Walnut","Cheddar","Emmental","Beef bacon","Special sauce"], ...OPT},
+    {n:"Phoenix Burger", p:8.5, d:"Beef patty, beef bacon, pineapple, aioli sauce, iceberg, jalapeno, pickles, sweet chili, onion.", b:"New", rem:["Beef bacon","Pineapple","Aioli sauce","Iceberg","Jalapeno","Pickles","Sweet chili","Onion"], ...OPT}
+  ]},
+  {t:"Chicken Burgers", e:"🍗", s:"Combo: fries 220g and a soft drink +$3, or curly fries and a soft drink +$6.", items:[
+    {n:"Grilled Chicken", p:7, d:"Grilled chicken breast, aioli sauce, pickles, onion, iceberg, tomato, cheddar cheese slice.", rem:["Aioli sauce","Pickles","Onion","Iceberg","Tomato","Cheddar"], ...OPT},
+    {n:"Golden Club", p:7.5, d:"Crunchy chicken breast, pickles, aioli sauce, lettuce, cheddar, cheese sauce, dynamite sauce.", rem:["Pickles","Aioli sauce","Lettuce","Cheddar","Cheese sauce","Dynamite sauce"], ...OPT},
+    {n:"Honey Mustard", p:8, d:"Crispy chicken breast, honey mustard sauce, mozzarella patty, iceberg, pickles, cheddar slice, mayo sauce.", rem:["Honey mustard sauce","Mozzarella patty","Iceberg","Pickles","Cheddar","Mayo"], ...OPT},
+    {n:"Honey BBQ Glazed", p:8, d:"Crispy chicken breast dipped in honey BBQ sauce, pickles, mozzarella patty, iceberg, mayo sauce.", rem:["Pickles","Mozzarella patty","Iceberg","Mayo"], ...OPT},
+    {n:"Curry it", p:8, d:"Crunchy chicken breast, spicy curry sauce, grilled pineapple, iceberg, pickles, cheddar slice.", rem:["Curry sauce","Pineapple","Iceberg","Pickles","Cheddar"], ...OPT},
+    {n:"Nashville Burger", p:8.5, d:"Crunchy Nashville chicken, aioli sauce, dill pickles, cheddar slice, coleslaw, honey.", b:SPICY, rem:["Aioli sauce","Pickles","Cheddar","Coleslaw","Honey"], ...OPT},
+    {n:"Gear 5", p:8.5, d:"Crispy chicken breast dipped in ranch sauce, mayo, pickles, iceberg, mozzarella patty.", b:"New", rem:["Ranch sauce","Mayo","Pickles","Iceberg","Mozzarella patty"], ...OPT},
+    {n:"Gear 5 Nashville", p:8.5, d:"Crispy chicken breast dipped in ranch sauce, mayo, pickles, iceberg, Nashville, mozzarella patty.", b:"New · "+SPICY, rem:["Ranch sauce","Mayo","Pickles","Iceberg","Mozzarella patty"], ...OPT},
+    {n:"Mac.D Burger", p:8.5, d:"Crispy chicken breast, mac and cheese, pickles, mayo.", rem:["Pickles","Mayo"], ...OPT},
+    {n:"Chicken Caesar Burger", p:8.5, d:"Crispy chicken breast, parmesan cheese, Caesar sauce, iceberg, tomato.", b:"New", rem:["Parmesan","Caesar sauce","Iceberg","Tomato"], ...OPT}
+  ]},
+  {t:"Sandwiches", e:"🥪", s:"Combo: fries 220g and a soft drink +$3, or curly fries and a soft drink +$6.", items:[
+    {n:"Chicken Sub", p:6, d:"", ...OPT},
+    {n:"Chicken Fajitas", p:7, d:"", ...OPT},
+    {n:"Philly Steak", p:9.5, d:"", ...OPT},
+    {n:"Steak Mango", p:10, d:"", ...OPT}
+  ]},
+  {t:"Fries", e:"🍟", s:"", items:[
+    {n:"Fries", p:5, d:""},
+    {n:"Curly Fries", p:6, d:""},
+    {n:"Truffle Fries", p:6, d:""},
+    {n:"Loaded Fries Classic", p:6, d:""},
+    {n:"Loaded Fries with Chicken", p:7.5, d:""},
+    {n:"Loaded Fries with Beef Bacon", p:8, d:""},
+    {n:"Loaded Fries with Fajita", p:8.5, d:""}
+  ]},
+  {t:"Appetizers", e:"🧀", s:"", items:[
+    {n:"Cheese Balls (5 pcs)", p:5.5, d:""},
+    {n:"Dipped Mozzarella Sticks (4 pcs)", p:6, d:"", choose:[{l:"Choose your dip", req:1, o:["BBQ","Honey Mustard"]}]},
+    {n:"Jalapeno Bites", p:6, d:""},
+    {n:"Golden Gomu (2 pcs)", p:6, d:""},
+    {n:"BBQ Fried Corn (6 pcs)", p:6, d:""},
+    {n:"Puck Cheese Fried Corn (6 pcs)", p:6, d:""},
+    {n:"Chicken Tenders (5 pcs)", p:6.5, d:""},
+    {n:"Combo Appetizers", p:13, d:"3 cheese balls, 3 mozzarella sticks, 3 jalapeno bites, 3 BBQ fried corn, 3 sauces, curly fries."}
+  ]},
+  {t:"Meals", e:"🍽️", s:"", items:[
+    {n:"Crispy Meal", p:11, d:"5 chicken pieces, fries, coleslaw, classic dip, aioli dip, soft drink.", choose:[{l:"Choose your drink", req:1, o:DRINKS}]},
+    {n:"Grilled Chicken Plate", p:11, d:"2 chicken breasts, fries, side Caesar salad."},
+    {n:"Nashville Meal", p:12.5, d:"5 chicken pieces, fries, coleslaw, honey dip, cheddar dip, soft drink.", b:SPICY, choose:[{l:"Choose your drink", req:1, o:DRINKS}]}
+  ]},
+  {t:"Salads", e:"🥗", s:"", items:[
+    {n:"Classic Caesar Salad", p:5, d:""},
+    {n:"Chicken Caesar Salad", p:7.5, d:""}
+  ]},
+  {t:"Kids Meal", e:"🧸", s:"", items:[
+    {n:"Beef Burger Kids Meal", p:5.5, d:"Beef burger, fries, juice, toy."},
+    {n:"Chicken Nuggets Kids Meal", p:5, d:"4 chicken nuggets, fries, juice, toy."}
+  ]},
+  {t:"Beverages", e:"🥤", s:"", items:[
+    {n:"Water", p:0.5, d:""},
+    {n:"Soft Drinks", p:1, d:"", choose:[{l:"Choose your drink", req:1, o:DRINKS}]},
+    {n:"Kinza", p:1, d:""}
+  ]}
+];
+
+const $ = s => document.querySelector(s);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const esc = t => t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const fmt = v => Number.isInteger(v) ? v : v.toFixed(2);
+const money = v => v ? "$"+fmt(v) : "";
+const all = MENU.flatMap(c=>c.items);
+const cart = {};
+
+const hasOpt = i => !!(i.choose||i.rem||i.ext);
+const lineQty = k => Object.values(cart).filter(l=>l.k==k).reduce((a,l)=>a+l.q,0);
+let cur = null, curQ = 1;
+function render(){
+  const q = $("#q").value.trim().toLowerCase();
+  let html = "", shown = 0;
+  MENU.forEach(c=>{
+    const list = c.items.filter(i=>!q || (i.n+" "+i.d).toLowerCase().includes(q));
+    if(!list.length) return;
+    shown += list.length;
+    html += `<section id="${slug(c.t)}" data-cat="${slug(c.t)}"><h2>${c.e} ${c.t}</h2>${c.s?`<p class="sub">${c.s}</p>`:""}`;
+    list.forEach(i=>{
+      const k = all.indexOf(i), n = lineQty(k);
+      const ctl = hasOpt(i)
+        ? `${n?`<span class="n">${n} in cart</span>`:""}<button class="add" data-opt="${k}">Add</button>`
+        : (n ? `<button class="step" data-k="${k}" data-d="-1" aria-label="Remove one ${i.n}">−</button><span class="n">${n}</span><button class="step" data-k="${k}" data-d="1" aria-label="Add one ${i.n}">+</button>`
+             : `<button class="add" data-k="${k}" data-d="1">Add</button>`);
+      html += `<article class="item"><div><h3>${i.n}${i.b?`<span class="badge">${i.b}</span>`:""}</h3>${i.d?`<p>${i.d}</p>`:""}</div>
+      <div class="right"><div class="price">${money(i.p)}</div><div class="qty">${ctl}</div></div></article>`;
+    });
+    html += `</section>`;
+  });
+  $("#menu").innerHTML = shown ? html : `<p class="empty">No items match your search.</p>`;
+  $("#nav").innerHTML = MENU.map(c=>`<button data-go="${slug(c.t)}">${c.e} ${c.t}</button>`).join("");
+  spy(); cartUI();
+}
+function cartUI(){
+  const ls = Object.entries(cart);
+  const count = ls.reduce((a,[,l])=>a+l.q,0);
+  const total = ls.reduce((a,[,l])=>a+l.q*l.unit,0);
+  $("#cart").classList.toggle("show", count>0);
+  if(!count) $("#cart").classList.remove("open");
+  $("#cnt").textContent = count + (count===1?" item":" items");
+  document.documentElement.style.setProperty("--lift", (count>0 ? $("#cart").offsetHeight+10 : 14)+"px");
+  $("#badge").textContent = count; $("#badge").style.display = count ? "flex" : "none";
+  $("#tot").textContent = "$"+fmt(total);
+  $("#lines").innerHTML = ls.map(([key,l])=>`<li><span>${l.q} × ${all[l.k].n}${l.desc?`<br><small>${esc(l.desc).split("\n").join("<br>")}</small>`:""}</span><span>${l.unit?"$"+fmt(l.q*l.unit):""} <button class="rm" data-rm="${key}" aria-label="Remove">✕</button></span></li>`).join("");
+}
+function openSheet(k){
+  const i = all[k]; cur = k; curQ = 1;
+  const ch = (g,gi)=>`<div class="grp"${g.cd?' id="cdbox" hidden':''}><h4>${g.l}${g.req||g.cd?" (required)":""}</h4>` + g.o.map((o,oi)=>`<div class="opt"><label for="c${gi}_${oi}">${o}</label><input type="radio" name="c${gi}" id="c${gi}_${oi}" value="${o}"></div>`).join("") + `</div>`;
+  const ex = (o,oi)=>`<div class="opt"><label for="x${oi}">${o.n}${o.p?` +$${fmt(o.p)}`:""}</label><input type="checkbox" id="x${oi}" value="${oi}" data-grp="${o.grp||""}"></div>`;
+  const ch0 = i.choose||[], ex0 = i.ext||[];
+  let h = ch0.map((g,gi)=>g.cd?"":ch(g,gi)).join("");
+  if(i.rem) h += `<div class="grp"><h4>Remove ingredients</h4>` + i.rem.map((o,oi)=>`<div class="opt"><label for="r${oi}">No ${o}</label><input type="checkbox" id="r${oi}" value="${o}"></div>`).join("") + `</div>`;
+  const adds = ex0.map((o,oi)=>o.grp==="combo"?"":ex(o,oi)).join("");
+  if(adds) h += `<div class="grp"><h4>Add extras</h4>${adds}</div>`;
+  const cmb = ex0.map((o,oi)=>o.grp==="combo"?ex(o,oi):"").join("");
+  if(cmb) h += `<div class="grp"><h4>Make it a combo</h4>${cmb}</div>`;
+  h += ch0.map((g,gi)=>g.cd?ch(g,gi):"").join("");
+  h += `<div class="grp"><h4>Special instructions</h4><textarea id="shN" rows="2" placeholder="Example: well done, cut in half (optional)"></textarea></div>`;
+  $("#shT").textContent = i.n; $("#shB").innerHTML = h; $("#shQ").textContent = 1; $("#shErr").textContent = "";
+  $("#sheet").hidden = false; sheetTotal();
+}
+function syncCD(){ const b = $("#cdbox"); if(b) b.hidden = !document.querySelector('#shB input[data-grp="combo"]:checked'); }
+function pick(){
+  const i = all[cur], parts = []; let unit = i.p, missing = false;
+  const combo = !!document.querySelector('#shB input[data-grp="combo"]:checked');
+  (i.choose||[]).forEach((g,gi)=>{ if(g.cd && !combo) return; const r = document.querySelector(`input[name="c${gi}"]:checked`); if(r) parts.push((g.cd?"Combo drink: ":"")+r.value); else if(g.req||g.cd) missing = true; });
+  document.querySelectorAll("#shB input[id^=r]:checked").forEach(x=>parts.push("No "+x.value));
+  document.querySelectorAll("#shB input[id^=x]:checked").forEach(x=>{ const e = i.ext[x.value]; parts.push(e.n); unit += e.p||0; });
+  const nt = ($("#shN")||{value:""}).value.trim(); if(nt) parts.push("Note: "+nt);
+  return {desc:parts.join("\n"), unit, missing};
+}
+function sheetTotal(){ syncCD(); const p = pick(); $("#shAdd").textContent = "Add to cart" + (p.unit ? " · $"+fmt(p.unit*curQ) : ""); }
+$("#shB").addEventListener("change", e=>{ const g = e.target.dataset && e.target.dataset.grp; if(g && e.target.checked) document.querySelectorAll(`#shB input[data-grp="${g}"]`).forEach(x=>{ if(x!==e.target) x.checked = false; }); $("#shErr").textContent = ""; sheetTotal(); });
+document.addEventListener("click", e=>{
+  if(e.target.id==="sheet"){ $("#sheet").hidden = true; return; }
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.k!==undefined){
+    const key = b.dataset.k, d = Number(b.dataset.d), T = center(b);
+    if(!cart[key]) cart[key] = {k:Number(key), q:0, desc:"", unit:all[key].p};
+    cart[key].q += d; if(cart[key].q<=0) delete cart[key];
+    render(); if(d>0) grab(T, emo[key]);
+  }
+  else if(b.dataset.opt!==undefined){ openSheet(b.dataset.opt); }
+  else if(b.dataset.rm!==undefined){ delete cart[b.dataset.rm]; render(); }
+  else if(b.dataset.go){ document.getElementById(b.dataset.go)?.scrollIntoView(); }
+  else if(b.id==="sum"){ $("#cart").classList.toggle("open"); cartUI(); }
+  else if(b.id==="shX"){ $("#sheet").hidden = true; }
+  else if(b.id==="shM"){ curQ = Math.max(1,curQ-1); $("#shQ").textContent = curQ; sheetTotal(); }
+  else if(b.id==="shP"){ curQ++; $("#shQ").textContent = curQ; sheetTotal(); }
+  else if(b.id==="shAdd"){
+    const p = pick();
+    if(p.missing){ $("#shErr").textContent = "Please choose an option first."; return; }
+    const src = document.querySelector(`[data-opt="${cur}"]`), T = src ? center(src) : [innerWidth/2, innerHeight/2];
+    const key = cur+"|"+p.desc;
+    if(!cart[key]) cart[key] = {k:cur, q:0, desc:p.desc, unit:p.unit};
+    cart[key].q += curQ;
+    $("#sheet").hidden = true; const c0 = cur; render(); grab(T, emo[c0]);
+  }
+  else if(b.id==="send"){
+    const ls = Object.values(cart);
+    const total = ls.reduce((a,l)=>a+l.q*l.unit,0);
+    const lines = ls.map(l=>`• ${l.q} × ${all[l.k].n}${l.unit?` ($${fmt(l.q*l.unit)})`:""}` + (l.desc ? "\n" + l.desc.split("\n").map(x=>"   - "+x).join("\n") : ""));
+    const msg = `Hi One Piece Diner, I’d like to order:\n${lines.join("\n\n")}\nTotal: $${fmt(total)}${$("#note").value.trim() ? "\nSpecial instructions: "+$("#note").value.trim() : ""}\n\nMy address: `;
+    const url = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+    let w = null; try{ w = window.open(url, "_blank"); }catch(err){}
+    if(!w) showOrder(msg, url);
+  }
+});
+$("#q").addEventListener("input", render);
+
+const emo = MENU.flatMap(c=>c.items.map(()=>c.e));
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const center = el => { const r=el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; };
+const tween = (a,b,ms,fn) => new Promise(res=>{ const t0=performance.now(); (function f(t){ let k=Math.min(1,(t-t0)/ms); k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; fn(a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k); k<1?requestAnimationFrame(f):res(); })(t0); });
+let busy = false;
+async function grab(T, emoji){
+  const chest = $("#chest"), fx = $("#fx"), arm = $("#arm"), fist = $("#fist"), tok = $("#tok");
+  const hit = () => { chest.classList.remove("hit"); void chest.offsetWidth; chest.classList.add("hit"); };
+  if(reduce || busy){ hit(); return; }
+  busy = true;
+  const cr = $("#hero-char").getBoundingClientRect(), r = chest.getBoundingClientRect();
+  const S = [cr.left+cr.width*.74, cr.top+cr.height*.63], C = [r.left+r.width/2, r.top+r.height*.4];
+  const pose = (x,y) => { arm.setAttribute("x2",x); arm.setAttribute("y2",y); fist.setAttribute("cx",x); fist.setAttribute("cy",y); tok.setAttribute("x",x); tok.setAttribute("y",y+9); };
+  arm.setAttribute("x1",S[0]); arm.setAttribute("y1",S[1]); tok.textContent=""; pose(S[0],S[1]); fx.style.display="block";
+  await tween(S,T,230,pose);
+  tok.textContent = emoji;
+  await tween(T,C,330,pose);
+  tok.textContent = ""; hit();
+  await tween(C,S,230,pose);
+  fx.style.display = "none"; busy = false;
+}
+const MENU_URL = "https://onepiecedinerr-ops.github.io/menu/";
+function showOrder(msg, url){
+  $("#ordt").value = msg; $("#ordlink").href = url; $("#ordov").hidden = false;
+}
+$("#ordclose").addEventListener("click", ()=>{ $("#ordov").hidden = true; });
+$("#ordcopy").addEventListener("click", async ()=>{
+  const t = $("#ordt"); t.focus(); t.select();
+  try{ await navigator.clipboard.writeText(t.value); $("#ordcopy").textContent = "Copied. Paste it in WhatsApp to 78816465"; }
+  catch(err){ document.execCommand && document.execCommand("copy"); $("#ordcopy").textContent = "Copied. Paste it in WhatsApp to 78816465"; }
+});
+let qrMade = false;
+$("#qrbtn").addEventListener("click", ()=>{
+  $("#qrov").hidden = false;
+  if(qrMade) return;
+  if(window.QRCode){ new QRCode($("#qrbox"), {text:MENU_URL, width:240, height:240, correctLevel:QRCode.CorrectLevel.M}); qrMade = true; }
+  else $("#qrbox").textContent = "QR code could not load. Check your connection and try again.";
+});
+$("#qrclose").addEventListener("click", ()=>{ $("#qrov").hidden = true; });
+function spy(){
+  const secs = [...document.querySelectorAll("section[data-cat]")];
+  if(!("IntersectionObserver" in window) || !secs.length) return;
+  const io = new IntersectionObserver(es=>{
+    es.forEach(en=>{ if(en.isIntersecting){
+      document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x.dataset.go===en.target.id));
+      const on = document.querySelector("nav button.on"); on && on.scrollIntoView({inline:"center",block:"nearest"});
+    }});
+  },{rootMargin:"-30% 0px -65% 0px"});
+  secs.forEach(s=>io.observe(s));
+}
+render();
+</script>
+</body>
+</html>
