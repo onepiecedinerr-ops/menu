@@ -169,7 +169,7 @@ h2::after{content:"";flex:1;height:4px;border-radius:2px;background:linear-gradi
    Options per item: choose:[{l:"Title", req:1, o:["A","B"]}] = pick one, rem:["Onion"] = remove ingredients,
    ext:[{n:"Extra cheese", p:1}] = paid extras. */
 const WHATSAPP = "96178816465";
-const COMBO = {n:"Make it Combo: fries 220g + soft drink", p:3, grp:"combo"};
+const COMBO = {n:"Make it Combo: fries 220g + soft drink", p:3.5, grp:"combo"};
 const COMBO2 = {n:"Make it Combo: curly fries + soft drink", p:6, grp:"combo"};
 const DRINKS = ["Pepsi","Pepsi Diet","7up","7up Diet","Miranda"];
 const ADDONS = [{n:"Add beef",p:3.5},{n:"Add chicken",p:3},{n:"Add bacon",p:1.5},{n:"Add cheddar",p:1},{n:"Add classic sauce",p:1},{n:"Add honey mustard sauce",p:1},{n:"Add ranch sauce",p:1},{n:"Add dynamite sauce",p:1},{n:"Add garlic mayo sauce",p:1},{n:"Add BBQ sauce",p:1},{n:"Add avocado sauce",p:1}];
@@ -177,20 +177,20 @@ const CD = {l:"Choose your combo drink", cd:1, o:DRINKS};
 const OPT = {ext:[COMBO,COMBO2,...ADDONS], choose:[CD]};
 const SPICY = "Spicy 🌶";
 const MENU = [
-  {t:"Beef Burgers", e:"🍔", s:"Combo: fries 220g and a soft drink +$3, or curly fries and a soft drink +$6.", items:[
+  {t:"Beef Burgers", e:"🍔", s:"Combo: fries 220g and a soft drink +$3.5, or curly fries and a soft drink +$6.", items:[
     {n:"Classic Burger", p:7, d:"Beef patty, classic sauce, pickles, onion, iceberg, tomato, cheddar cheese slices.", rem:["Classic sauce","Pickles","Onion","Iceberg","Tomato","Cheddar"], ...OPT},
     {n:"Truffle Burger", p:8.5, d:"Beef patty, gravy truffle sauce, pickles, iceberg, mayo sauce, caramelized onions.", rem:["Truffle sauce","Pickles","Iceberg","Mayo","Caramelized onions"], ...OPT},
     {n:"Swiss Mushroom", p:8, d:"Beef patty, gravy mushroom sauce, emmental cheese and mayo sauce.", rem:["Mushroom sauce","Emmental","Mayo"], ...OPT},
-    {n:"Smashed Burger", p:5, d:"Smashed beef, caramelized onions, cheddar cheese, classic sauce, pickles, iceberg.", rem:["Caramelized onions","Cheddar","Classic sauce","Pickles","Iceberg"], ext:[{n:"Make it Double Smashed",p:3},{n:"Make it Triple Smashed",p:5},COMBO,COMBO2,...ADDONS], choose:[CD]},
+    {n:"Smashed Burger", p:5.5, d:"Smashed beef, caramelized onions, cheddar cheese, classic sauce, pickles, iceberg.", rem:["Caramelized onions","Cheddar","Classic sauce","Pickles","Iceberg"], ext:[{n:"Make it Double Smashed",p:3},{n:"Make it Triple Smashed",p:5},COMBO,COMBO2,...ADDONS], choose:[CD]},
     {n:"M.B", p:8.5, d:"Beef patty, beef bacon, mozzarella patty, BBQ sauce, mayo, pickles, iceberg.", rem:["Beef bacon","Mozzarella patty","BBQ sauce","Mayo","Pickles","Iceberg"], ...OPT},
     {n:"Cheddar Drama", p:8.5, d:"Beef patty, cheddar patty, cheddar sauce, iceberg, pickles, jalapeno, classic sauce.", rem:["Cheddar sauce","Iceberg","Pickles","Jalapeno","Classic sauce"], ...OPT}
   ]},
-  {t:"Signature Burgers", e:"🔥", s:"Combo: fries 220g and a soft drink +$3, or curly fries and a soft drink +$6.", items:[
-    {n:"Dorry Burger", p:11, d:"Double beef patty 300mg, cheddar slice, mozzarella, dill pickles, onion, bell pepper, fresh mushroom, lettuce, special sauce.", rem:["Cheddar","Mozzarella","Pickles","Onion","Bell pepper","Mushroom","Lettuce","Special sauce"], ...OPT},
-    {n:"Broggy Burger", p:11, d:"Double beef patty 300mg, walnut, cheddar and emmental slice, beef bacon, special sauce.", rem:["Walnut","Cheddar","Emmental","Beef bacon","Special sauce"], ...OPT},
+  {t:"Signature Burgers", e:"🔥", s:"Combo: fries 220g and a soft drink +$3.5, or curly fries and a soft drink +$6.", items:[
+    {n:"Dorry Burger", p:12, d:"Double beef patty 300mg, cheddar slice, mozzarella, dill pickles, onion, bell pepper, fresh mushroom, lettuce, special sauce.", rem:["Cheddar","Mozzarella","Pickles","Onion","Bell pepper","Mushroom","Lettuce","Special sauce"], ...OPT},
+    {n:"Broggy Burger", p:12, d:"Double beef patty 300mg, walnut, cheddar and emmental slice, beef bacon, special sauce.", rem:["Walnut","Cheddar","Emmental","Beef bacon","Special sauce"], ...OPT},
     {n:"Phoenix Burger", p:8.5, d:"Beef patty, beef bacon, pineapple, aioli sauce, iceberg, jalapeno, pickles, sweet chili, onion.", b:"New", rem:["Beef bacon","Pineapple","Aioli sauce","Iceberg","Jalapeno","Pickles","Sweet chili","Onion"], ...OPT}
   ]},
-  {t:"Chicken Burgers", e:"🍗", s:"Combo: fries 220g and a soft drink +$3, or curly fries and a soft drink +$6.", items:[
+  {t:"Chicken Burgers", e:"🍗", s:"Combo: fries 220g and a soft drink +$3.5, or curly fries and a soft drink +$6.", items:[
     {n:"Grilled Chicken", p:7, d:"Grilled chicken breast, aioli sauce, pickles, onion, iceberg, tomato, cheddar cheese slice.", rem:["Aioli sauce","Pickles","Onion","Iceberg","Tomato","Cheddar"], ...OPT},
     {n:"Golden Club", p:7.5, d:"Crunchy chicken breast, pickles, aioli sauce, lettuce, cheddar, cheese sauce, dynamite sauce.", rem:["Pickles","Aioli sauce","Lettuce","Cheddar","Cheese sauce","Dynamite sauce"], ...OPT},
     {n:"Honey Mustard", p:8, d:"Crispy chicken breast, honey mustard sauce, mozzarella patty, iceberg, pickles, cheddar slice, mayo sauce.", rem:["Honey mustard sauce","Mozzarella patty","Iceberg","Pickles","Cheddar","Mayo"], ...OPT},
@@ -202,7 +202,7 @@ const MENU = [
     {n:"Mac.D Burger", p:8.5, d:"Crispy chicken breast, mac and cheese, pickles, mayo.", rem:["Pickles","Mayo"], ...OPT},
     {n:"Chicken Caesar Burger", p:8.5, d:"Crispy chicken breast, parmesan cheese, Caesar sauce, iceberg, tomato.", b:"New", rem:["Parmesan","Caesar sauce","Iceberg","Tomato"], ...OPT}
   ]},
-  {t:"Sandwiches", e:"🥪", s:"Combo: fries 220g and a soft drink +$3, or curly fries and a soft drink +$6.", items:[
+  {t:"Sandwiches", e:"🥪", s:"Combo: fries 220g and a soft drink +$3.5, or curly fries and a soft drink +$6.", items:[
     {n:"Chicken Sub", p:6, d:"", ...OPT},
     {n:"Chicken Fajitas", p:7, d:"", ...OPT},
     {n:"Philly Steak", p:9.5, d:"", ...OPT},
@@ -211,10 +211,10 @@ const MENU = [
   {t:"Fries", e:"🍟", s:"", items:[
     {n:"Fries", p:5, d:""},
     {n:"Curly Fries", p:6, d:""},
-    {n:"Truffle Fries", p:6, d:""},
+    {n:"Truffle Fries", p:7, d:""},
     {n:"Loaded Fries Classic", p:6, d:""},
     {n:"Loaded Fries with Chicken", p:7.5, d:""},
-    {n:"Loaded Fries with Beef Bacon", p:8, d:""},
+    {n:"Loaded Fries with Beef Bacon", p:8.5, d:""},
     {n:"Loaded Fries with Fajita", p:8.5, d:""}
   ]},
   {t:"Appetizers", e:"🧀", s:"", items:[
@@ -225,7 +225,7 @@ const MENU = [
     {n:"BBQ Fried Corn (6 pcs)", p:6, d:""},
     {n:"Puck Cheese Fried Corn (6 pcs)", p:6, d:""},
     {n:"Chicken Tenders (5 pcs)", p:6.5, d:""},
-    {n:"Combo Appetizers", p:13, d:"3 cheese balls, 3 mozzarella sticks, 3 jalapeno bites, 3 BBQ fried corn, 3 sauces, curly fries."}
+    {n:"Combo Appetizers", p:16, d:"3 cheese balls, 3 mozzarella sticks, 3 jalapeno bites, 3 BBQ fried corn, 3 sauces, curly fries."}
   ]},
   {t:"Meals", e:"🍽️", s:"", items:[
     {n:"Crispy Meal", p:11, d:"5 chicken pieces, fries, coleslaw, classic dip, aioli dip, soft drink.", choose:[{l:"Choose your drink", req:1, o:DRINKS}]},
@@ -242,8 +242,8 @@ const MENU = [
   ]},
   {t:"Beverages", e:"🥤", s:"", items:[
     {n:"Water", p:0.5, d:""},
-    {n:"Soft Drinks", p:1, d:"", choose:[{l:"Choose your drink", req:1, o:DRINKS}]},
-    {n:"Kinza", p:1, d:""}
+    {n:"Soft Drinks", p:1.5, d:"", choose:[{l:"Choose your drink", req:1, o:DRINKS}]},
+    {n:"Kinza", p:1.5, d:""}
   ]}
 ];
 
